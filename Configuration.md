@@ -35,4 +35,6 @@ transports:                        # List of transports to enable
       sender: "+46700000000"
       username: myUsername
       password: myPassword
+      baseUrlIncoming: "http://my-external-ip"
+      text-to-speech: "http://text2speech-service.example.org/{base64}.mp3"
 ```
