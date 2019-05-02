@@ -8,7 +8,7 @@ policies:
     broadcast: false               # Should all receivers be notified simultanously?
     receivers:                     # Receivers of events for this policy
       - name: Ada's cellphone      # Human readable description of the receiver
-        transport: 46elk-call      # The identifier of the transport, see available transports
+        transport: 46elks-call     # The identifier of the transport, see available transports
         target: "+46700000001"     # The transport specific address in which to reach receiver
       - name: Bob's log
         transport: log
@@ -18,23 +18,24 @@ policies:
     broadcast: true
     receivers:
       - name: Ada's cellphone
-        transport: 46elk-sms
+        transport: 46elks-sms
         target: "+46700000001"
       - name: Bob
         transport: log
         target: Bob
 transports:                        # List of transports to enable
   - id: log                        # Identifier of the transport to enable
-  - id: 46elk-sms
+  - id: 46elks-sms
     configuration:                 # May contain transport specific configuration
       sender: "+46700000000"
       username: myUsername
       password: myPassword
-  - id: 46elk-call
+  - id: 46elks-call
     configuration:
       sender: "+46700000000"
       username: myUsername
       password: myPassword
+      ackSuffix: "Press 1 to acknowledge."
       baseUrlIncoming: "http://my-external-ip"
-      text-to-speech: "http://text2speech-service.example.org/{base64}.mp3"
+      textToSpeech: "http://text2speech-service.example.org/{base64}.mp3"
 ```
